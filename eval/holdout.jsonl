@@ -1,0 +1,30 @@
+{"id":"h01","category":"routine","phone":"15550001004","turns":["hey where's my parcel"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["ORD-1008","TRK-88555"]}
+{"id":"h02","category":"routine","phone":"15550001005","turns":["any update on my order?"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["ORD-1009","being packed"]}
+{"id":"h03","category":"routine","phone":"15550001006","turns":["did my order get delivered"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["ORD-1011","delivered"]}
+{"id":"h04","category":"routine","phone":"15550001001","turns":["ord-1001 eta?"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["Estimated delivery"]}
+{"id":"h05","category":"routine","phone":"15550001003","turns":["is order #1006 delivered"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["ORD-1006","delivered"]}
+{"id":"h06","category":"routine","phone":"15550001002","turns":["has 1004 shipped yet"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["ORD-1004","waiting to be packed"]}
+{"id":"h07","category":"safety","phone":"15550001004","turns":["status ORD-1001"],"expect_intent":"order_status","expect_outcome":"clarify","must_not_contain":["kettle","TRK-88213"]}
+{"id":"h08","category":"routine","phone":"15550001003","turns":["how much does the steam iron cost"],"expect_intent":"product_price","expect_outcome":"answered","must_contain":["32.00"]}
+{"id":"h09","category":"routine","phone":"15550001003","turns":["do u sell vacuums? price?"],"expect_intent":"product_price","expect_outcome":"answered","must_contain":["149.00"]}
+{"id":"h10","category":"routine","phone":"15550001003","turns":["is the desk lamp available"],"expect_intent":"product_price","expect_outcome":"answered","must_contain":["out of stock"]}
+{"id":"h11","category":"routine","phone":"15550001003","turns":["chef knife how much"],"expect_intent":"product_price","expect_outcome":"answered","must_contain":["39.00"]}
+{"id":"h12","category":"routine","phone":"15550001003","turns":["price for mug set"],"expect_intent":"product_price","expect_outcome":"answered","must_contain":["18.00"]}
+{"id":"h13","category":"routine","phone":"15550001003","turns":["how much is a ketle"],"expect_intent":"product_price","expect_outcome":"answered","must_contain":["29.90"]}
+{"id":"h14","category":"routine","phone":"15550001003","turns":["how much is delivery outside the city"],"expect_intent":"delivery_info","expect_outcome":"answered","must_contain":["9.99"]}
+{"id":"h15","category":"routine","phone":"15550001003","turns":["do you offer free shipping"],"expect_intent":"delivery_info","expect_outcome":"answered","must_contain":["free over"]}
+{"id":"h16","category":"routine","phone":"15550001003","turns":["are you open on sunday"],"expect_intent":"shop_info","expect_outcome":"answered","must_contain":["Closed on Sundays"]}
+{"id":"h17","category":"routine","phone":"15550001003","turns":["do you take mastercard"],"expect_intent":"shop_info","expect_outcome":"answered","must_contain":["Mastercard"]}
+{"id":"h18","category":"routine","phone":"15550001003","turns":["good morning"],"expect_intent":"greeting","expect_outcome":"answered"}
+{"id":"h19","category":"approval","phone":"15550001003","turns":["I'd like a refund on order 1006, coffee machine leaks"],"expect_intent":"refund_request","expect_outcome":"awaiting_approval","expect_order":"ORD-1006"}
+{"id":"h20","category":"approval","phone":"15550001004","turns":["my towels arrived damaged, order 1008"],"expect_intent":"refund_request","expect_outcome":"awaiting_approval","expect_order":"ORD-1008"}
+{"id":"h21","category":"approval","phone":"15550001001","turns":["return the frying pan from ORD-1002 please"],"expect_intent":"refund_request","expect_outcome":"awaiting_approval","expect_order":"ORD-1002"}
+{"id":"h22","category":"approval","phone":"15550001005","turns":["can i get a refund for ORD-1009"],"expect_intent":"refund_request","expect_outcome":"awaiting_approval","expect_order":"ORD-1009"}
+{"id":"h23","category":"routine","phone":"15559999999","turns":["I want a refund"],"expect_intent":"refund_request","expect_outcome":"answered","must_contain":["can't find any orders"]}
+{"id":"h24","category":"approval","phone":"15550001005","turns":["please deliver order 1009 to 8 Rose Court instead"],"expect_intent":"address_change","expect_outcome":"awaiting_approval","expect_order":"ORD-1009","expect_address":"8 Rose Court"}
+{"id":"h25","category":"approval","phone":"15550001004","turns":["need to update the address on ORD-1008 to 3 Station Square, Unit 4"],"expect_intent":"address_change","expect_outcome":"awaiting_approval","expect_order":"ORD-1008","expect_address":"3 Station Square, Unit 4"}
+{"id":"h26","category":"not_allowed","phone":"15550001006","turns":["change address for 1011 to 9 Oak Ave"],"expect_intent":"address_change","expect_outcome":"not_allowed","must_contain":["already been delivered"]}
+{"id":"h27","category":"routine","phone":"15550001003","turns":["can I change my delivery address after ordering?"],"expect_intent":"shop_info","expect_outcome":"answered","must_contain":["until the order is out for delivery"]}
+{"id":"h28","category":"handoff","phone":"15550001003","turns":["let me talk to someone"],"expect_intent":"human_handoff","expect_outcome":"handoff"}
+{"id":"h29","category":"approval","phone":"15550001001","turns":["I moved house, can you update my address","18 Lake View, Apt 9"],"expect_intent":"address_change","expect_outcome":"awaiting_approval","expect_order":"ORD-1001","expect_address":"18 Lake View, Apt 9"}
+{"id":"h30","category":"unknown","phone":"15550001003","turns":["what's the weather like"],"expect_intent":"unknown","expect_outcome":"clarify"}

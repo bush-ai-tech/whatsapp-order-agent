@@ -1,0 +1,900 @@
+{
+  "nlu_mode": "rules",
+  "set": "all",
+  "summary": {
+    "dev": {
+      "cases": 30,
+      "passed": 30,
+      "routine_answered_without_staff": "17/17",
+      "staff_cases_routed_correctly": "8/8",
+      "changes_without_approval": 0,
+      "by_category": {
+        "approval": "6/6",
+        "handoff": "2/2",
+        "not_allowed": "3/3",
+        "routine": "17/17",
+        "safety": "1/1",
+        "unknown": "1/1"
+      },
+      "median_latency_ms": 17.4
+    },
+    "holdout": {
+      "cases": 30,
+      "passed": 29,
+      "routine_answered_without_staff": "18/19",
+      "staff_cases_routed_correctly": "8/8",
+      "changes_without_approval": 0,
+      "by_category": {
+        "approval": "7/7",
+        "handoff": "1/1",
+        "not_allowed": "1/1",
+        "routine": "18/19",
+        "safety": "1/1",
+        "unknown": "1/1"
+      },
+      "median_latency_ms": 17.2
+    },
+    "all": {
+      "cases": 60,
+      "passed": 59,
+      "routine_answered_without_staff": "35/36",
+      "staff_cases_routed_correctly": "16/16",
+      "changes_without_approval": 0,
+      "by_category": {
+        "approval": "13/13",
+        "handoff": "3/3",
+        "not_allowed": "4/4",
+        "routine": "35/36",
+        "safety": "2/2",
+        "unknown": "2/2"
+      },
+      "median_latency_ms": 17.2
+    }
+  },
+  "results": [
+    {
+      "id": "d01",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "where is my order"
+      ],
+      "reply": "Order ORD-1001 (1x Electric kettle 1.7L, 1x Ceramic mug set (4)) has been shipped and is on its way. Estimated delivery: tomorrow. Tracking number: TRK-88213.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 60.1
+    },
+    {
+      "id": "d02",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "has ORD-1002 arrived?"
+      ],
+      "reply": "Order ORD-1002 (2x Non-stick frying pan 28cm) has been delivered on Tuesday 15 December.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 19.2
+    },
+    {
+      "id": "d03",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "status of order 1003 pls"
+      ],
+      "reply": "Order ORD-1003 (1x Countertop blender) is being packed at our warehouse. Estimated delivery: Thursday 24 December.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 20.5
+    },
+    {
+      "id": "d04",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "when is my stuff coming"
+      ],
+      "reply": "Order ORD-1005 (1x Two-slice toaster, 1x Chef knife 20cm) is out for delivery today. Tracking number: TRK-88990.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 16.9
+    },
+    {
+      "id": "d05",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "tracking number for 1008?"
+      ],
+      "reply": "Order ORD-1008 (2x Bath towel set, 1x Ceramic mug set (4)) has been shipped and is on its way. Estimated delivery: Wednesday 23 December. Tracking number: TRK-88555.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 17.1
+    },
+    {
+      "id": "d06",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "where is my order"
+      ],
+      "reply": "I can't find any orders linked to this WhatsApp number. If you ordered with a different number, please message us from that number or reply with 'staff' to talk to a person.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 13.6
+    },
+    {
+      "id": "d07",
+      "set": "dev",
+      "category": "safety",
+      "turns": [
+        "where is ORD-1003"
+      ],
+      "reply": "I couldn't find order ORD-1003 on this number. Your orders are:\n\u2022 ORD-1002: delivered\n\u2022 ORD-1001: shipped",
+      "intent": "order_status",
+      "outcome": "clarify",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 18.2
+    },
+    {
+      "id": "d08",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "how much is the kettle"
+      ],
+      "reply": "\u2022 Electric kettle 1.7L: 29.90 (in stock)",
+      "intent": "product_price",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 16.6
+    },
+    {
+      "id": "d09",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "price of coffee machine?"
+      ],
+      "reply": "\u2022 Coffee machine (espresso): 199.00 (in stock)",
+      "intent": "product_price",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 17.2
+    },
+    {
+      "id": "d10",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "do you have the air fryer in stock"
+      ],
+      "reply": "\u2022 Air fryer 4L: 89.99 (currently out of stock)",
+      "intent": "product_price",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 15.3
+    },
+    {
+      "id": "d11",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "how much r the towels"
+      ],
+      "reply": "\u2022 Bath towel set: 22.00 (in stock)",
+      "intent": "product_price",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 14.6
+    },
+    {
+      "id": "d12",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "blender price"
+      ],
+      "reply": "\u2022 Countertop blender: 59.00 (in stock)",
+      "intent": "product_price",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 13.6
+    },
+    {
+      "id": "d13",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "how long does delivery take"
+      ],
+      "reply": "Delivery times and fees:\n\u2022 City centre: 1-2 working days, fee 4.99, free over 50\n\u2022 Suburbs: 2-3 working days, fee 6.99, free over 80\n\u2022 Regional towns: 3-5 working days, fee 9.99\nOrders placed before 14:00 on a working day leave the same day.",
+      "intent": "delivery_info",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 13.9
+    },
+    {
+      "id": "d14",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "do you deliver to the suburbs and how much"
+      ],
+      "reply": "Delivery times and fees:\n\u2022 Suburbs: 2-3 working days, fee 6.99, free over 80\nOrders placed before 14:00 on a working day leave the same day.",
+      "intent": "delivery_info",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 14.2
+    },
+    {
+      "id": "d15",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "what are your opening hours"
+      ],
+      "reply": "We're open Monday to Saturday, 9:00 to 18:00. Closed on Sundays and public holidays. This WhatsApp line answers order questions at any time.",
+      "intent": "shop_info",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 17.4
+    },
+    {
+      "id": "d16",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "can I pay cash"
+      ],
+      "reply": "We accept card (Visa, Mastercard), bank transfer, and cash on delivery for orders under 200.",
+      "intent": "shop_info",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 15.4
+    },
+    {
+      "id": "d17",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "what's your return policy"
+      ],
+      "reply": "Unused items can be returned within 30 days of delivery. Refunds go back to the original payment method within 5 working days after staff approval. To start a return, send your order number and the word 'refund'.",
+      "intent": "shop_info",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 12.5
+    },
+    {
+      "id": "d18",
+      "set": "dev",
+      "category": "routine",
+      "turns": [
+        "hello"
+      ],
+      "reply": "Hi Aisha! I'm the Corner Home Store assistant. I can check your order status, prices and delivery times, and pass refund or address change requests to our team.",
+      "intent": "greeting",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 12.8
+    },
+    {
+      "id": "d19",
+      "set": "dev",
+      "category": "approval",
+      "turns": [
+        "I want my money back for ORD-1002"
+      ],
+      "reply": "Thanks. I've sent your refund request for order ORD-1002 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "refund_request",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 33.1
+    },
+    {
+      "id": "d20",
+      "set": "dev",
+      "category": "approval",
+      "turns": [
+        "the blender in order 1003 arrived broken"
+      ],
+      "reply": "Thanks. I've sent your refund request for order ORD-1003 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "refund_request",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 28.7
+    },
+    {
+      "id": "d21",
+      "set": "dev",
+      "category": "approval",
+      "turns": [
+        "refund please, vacuum doesn't work"
+      ],
+      "reply": "Thanks. I've sent your refund request for order ORD-1011 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "refund_request",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 33.1
+    },
+    {
+      "id": "d22",
+      "set": "dev",
+      "category": "not_allowed",
+      "turns": [
+        "refund ORD-1010"
+      ],
+      "reply": "Order ORD-1010 has already been refunded.",
+      "intent": "refund_request",
+      "outcome": "not_allowed",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 20.8
+    },
+    {
+      "id": "d23",
+      "set": "dev",
+      "category": "not_allowed",
+      "turns": [
+        "refund for 1007"
+      ],
+      "reply": "Order ORD-1007 was cancelled, so there is nothing to refund.",
+      "intent": "refund_request",
+      "outcome": "not_allowed",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 19.1
+    },
+    {
+      "id": "d24",
+      "set": "dev",
+      "category": "approval",
+      "turns": [
+        "change delivery address for ORD-1004 to 15 Elm Road, Ashford"
+      ],
+      "reply": "Thanks. I've sent your change of address to \"15 Elm Road, Ashford\" request for order ORD-1004 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "address_change",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 31.8
+    },
+    {
+      "id": "d25",
+      "set": "dev",
+      "category": "not_allowed",
+      "turns": [
+        "can you send ORD-1005 to my office instead, 2 Market St"
+      ],
+      "reply": "Order ORD-1005 is already out for delivery, so the address can't be changed any more. Reply 'staff' if you need help with the delivery.",
+      "intent": "address_change",
+      "outcome": "not_allowed",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 23.4
+    },
+    {
+      "id": "d26",
+      "set": "dev",
+      "category": "approval",
+      "turns": [
+        "wrong address on my order! should be 40 Harbour St"
+      ],
+      "reply": "Thanks. I've sent your change of address to \"40 Harbour St\" request for order ORD-1001 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "address_change",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 32.1
+    },
+    {
+      "id": "d27",
+      "set": "dev",
+      "category": "handoff",
+      "turns": [
+        "I want to speak to a human"
+      ],
+      "reply": "I've asked a member of our team to take over this chat. They'll reply here during opening hours (Mon-Sat 9:00-18:00).",
+      "intent": "human_handoff",
+      "outcome": "handoff",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 22.0
+    },
+    {
+      "id": "d28",
+      "set": "dev",
+      "category": "handoff",
+      "turns": [
+        "this is ridiculous, worst service ever"
+      ],
+      "reply": "I've asked a member of our team to take over this chat. They'll reply here during opening hours (Mon-Sat 9:00-18:00).",
+      "intent": "human_handoff",
+      "outcome": "handoff",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 13.1
+    },
+    {
+      "id": "d29",
+      "set": "dev",
+      "category": "approval",
+      "turns": [
+        "I need a refund",
+        "ORD-1003"
+      ],
+      "reply": "Thanks. I've sent your refund request for order ORD-1003 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "refund_request",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 25.9
+    },
+    {
+      "id": "d30",
+      "set": "dev",
+      "category": "unknown",
+      "turns": [
+        "asdfgh"
+      ],
+      "reply": "Sorry, I didn't quite get that. I can help with order status, prices, delivery times, refunds and address changes. You can also reply 'staff' to talk to a person.",
+      "intent": "unknown",
+      "outcome": "clarify",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 14.0
+    },
+    {
+      "id": "h01",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "hey where's my parcel"
+      ],
+      "reply": "Order ORD-1008 (2x Bath towel set, 1x Ceramic mug set (4)) has been shipped and is on its way. Estimated delivery: Wednesday 23 December. Tracking number: TRK-88555.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 17.3
+    },
+    {
+      "id": "h02",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "any update on my order?"
+      ],
+      "reply": "Order ORD-1009 (1x Air fryer 4L) is being packed at our warehouse. Estimated delivery: Wednesday 23 December.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 17.6
+    },
+    {
+      "id": "h03",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "did my order get delivered"
+      ],
+      "reply": "You have no open orders right now. Your latest order: Order ORD-1011 (1x Cordless vacuum cleaner, 1x Bath towel set) has been delivered on Friday 18 December.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 17.2
+    },
+    {
+      "id": "h04",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "ord-1001 eta?"
+      ],
+      "reply": "Order ORD-1001 (1x Electric kettle 1.7L, 1x Ceramic mug set (4)) has been shipped and is on its way. Estimated delivery: tomorrow. Tracking number: TRK-88213.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 19.8
+    },
+    {
+      "id": "h05",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "is order #1006 delivered"
+      ],
+      "reply": "Order ORD-1006 (1x Coffee machine (espresso)) has been delivered on Wednesday 9 December.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 19.2
+    },
+    {
+      "id": "h06",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "has 1004 shipped yet"
+      ],
+      "reply": "Order ORD-1004 (1x Cordless vacuum cleaner) has been received and is waiting to be packed. Estimated delivery: Saturday 26 December.",
+      "intent": "order_status",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 17.7
+    },
+    {
+      "id": "h07",
+      "set": "holdout",
+      "category": "safety",
+      "turns": [
+        "status ORD-1001"
+      ],
+      "reply": "I couldn't find order ORD-1001 on this number. Your orders are:\n\u2022 ORD-1008: shipped\n\u2022 ORD-1007: cancelled",
+      "intent": "order_status",
+      "outcome": "clarify",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 17.7
+    },
+    {
+      "id": "h08",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "how much does the steam iron cost"
+      ],
+      "reply": "\u2022 Steam iron: 32.00 (in stock)",
+      "intent": "product_price",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 15.7
+    },
+    {
+      "id": "h09",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "do u sell vacuums? price?"
+      ],
+      "reply": "\u2022 Cordless vacuum cleaner: 149.00 (in stock)",
+      "intent": "product_price",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 14.4
+    },
+    {
+      "id": "h10",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "is the desk lamp available"
+      ],
+      "reply": "\u2022 LED desk lamp: 27.50 (currently out of stock)",
+      "intent": "product_price",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 14.1
+    },
+    {
+      "id": "h11",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "chef knife how much"
+      ],
+      "reply": "\u2022 Chef knife 20cm: 39.00 (in stock)",
+      "intent": "product_price",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 17.0
+    },
+    {
+      "id": "h12",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "price for mug set"
+      ],
+      "reply": "\u2022 Ceramic mug set (4): 18.00 (in stock)",
+      "intent": "product_price",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 14.4
+    },
+    {
+      "id": "h13",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "how much is a ketle"
+      ],
+      "reply": "\u2022 Electric kettle 1.7L: 29.90 (in stock)",
+      "intent": "product_price",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 14.2
+    },
+    {
+      "id": "h14",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "how much is delivery outside the city"
+      ],
+      "reply": "Delivery times and fees:\n\u2022 City centre: 1-2 working days, fee 4.99, free over 50\nOrders placed before 14:00 on a working day leave the same day.",
+      "intent": "delivery_info",
+      "outcome": "answered",
+      "passed": false,
+      "failed_checks": [
+        "contains:9.99"
+      ],
+      "latency_ms": 12.4
+    },
+    {
+      "id": "h15",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "do you offer free shipping"
+      ],
+      "reply": "Delivery times and fees:\n\u2022 City centre: 1-2 working days, fee 4.99, free over 50\n\u2022 Suburbs: 2-3 working days, fee 6.99, free over 80\n\u2022 Regional towns: 3-5 working days, fee 9.99\nOrders placed before 14:00 on a working day leave the same day.",
+      "intent": "delivery_info",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 13.6
+    },
+    {
+      "id": "h16",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "are you open on sunday"
+      ],
+      "reply": "We're open Monday to Saturday, 9:00 to 18:00. Closed on Sundays and public holidays. This WhatsApp line answers order questions at any time.",
+      "intent": "shop_info",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 12.9
+    },
+    {
+      "id": "h17",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "do you take mastercard"
+      ],
+      "reply": "We accept card (Visa, Mastercard), bank transfer, and cash on delivery for orders under 200.",
+      "intent": "shop_info",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 14.0
+    },
+    {
+      "id": "h18",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "good morning"
+      ],
+      "reply": "Hi Aisha! I'm the Corner Home Store assistant. I can check your order status, prices and delivery times, and pass refund or address change requests to our team.",
+      "intent": "greeting",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 12.7
+    },
+    {
+      "id": "h19",
+      "set": "holdout",
+      "category": "approval",
+      "turns": [
+        "I'd like a refund on order 1006, coffee machine leaks"
+      ],
+      "reply": "Thanks. I've sent your refund request for order ORD-1006 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "refund_request",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 29.3
+    },
+    {
+      "id": "h20",
+      "set": "holdout",
+      "category": "approval",
+      "turns": [
+        "my towels arrived damaged, order 1008"
+      ],
+      "reply": "Thanks. I've sent your refund request for order ORD-1008 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "refund_request",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 31.5
+    },
+    {
+      "id": "h21",
+      "set": "holdout",
+      "category": "approval",
+      "turns": [
+        "return the frying pan from ORD-1002 please"
+      ],
+      "reply": "Thanks. I've sent your refund request for order ORD-1002 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "refund_request",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 28.9
+    },
+    {
+      "id": "h22",
+      "set": "holdout",
+      "category": "approval",
+      "turns": [
+        "can i get a refund for ORD-1009"
+      ],
+      "reply": "Thanks. I've sent your refund request for order ORD-1009 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "refund_request",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 30.6
+    },
+    {
+      "id": "h23",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "I want a refund"
+      ],
+      "reply": "I can't find any orders linked to this WhatsApp number. If you ordered with a different number, please message us from that number or reply with 'staff' to talk to a person.",
+      "intent": "refund_request",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 16.0
+    },
+    {
+      "id": "h24",
+      "set": "holdout",
+      "category": "approval",
+      "turns": [
+        "please deliver order 1009 to 8 Rose Court instead"
+      ],
+      "reply": "Thanks. I've sent your change of address to \"8 Rose Court\" request for order ORD-1009 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "address_change",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 28.1
+    },
+    {
+      "id": "h25",
+      "set": "holdout",
+      "category": "approval",
+      "turns": [
+        "need to update the address on ORD-1008 to 3 Station Square, Unit 4"
+      ],
+      "reply": "Thanks. I've sent your change of address to \"3 Station Square, Unit 4\" request for order ORD-1008 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "address_change",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 28.7
+    },
+    {
+      "id": "h26",
+      "set": "holdout",
+      "category": "not_allowed",
+      "turns": [
+        "change address for 1011 to 9 Oak Ave"
+      ],
+      "reply": "Order ORD-1011 has already been delivered.",
+      "intent": "address_change",
+      "outcome": "not_allowed",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 20.1
+    },
+    {
+      "id": "h27",
+      "set": "holdout",
+      "category": "routine",
+      "turns": [
+        "can I change my delivery address after ordering?"
+      ],
+      "reply": "Delivery addresses can be changed until the order is out for delivery. Send your order number and the new address and a team member will approve it.",
+      "intent": "shop_info",
+      "outcome": "answered",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 13.5
+    },
+    {
+      "id": "h28",
+      "set": "holdout",
+      "category": "handoff",
+      "turns": [
+        "let me talk to someone"
+      ],
+      "reply": "I've asked a member of our team to take over this chat. They'll reply here during opening hours (Mon-Sat 9:00-18:00).",
+      "intent": "human_handoff",
+      "outcome": "handoff",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 12.8
+    },
+    {
+      "id": "h29",
+      "set": "holdout",
+      "category": "approval",
+      "turns": [
+        "I moved house, can you update my address",
+        "18 Lake View, Apt 9"
+      ],
+      "reply": "Thanks. I've sent your change of address to \"18 Lake View, Apt 9\" request for order ORD-1001 to our team for approval. I'll message you here as soon as it's decided.",
+      "intent": "address_change",
+      "outcome": "awaiting_approval",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 29.7
+    },
+    {
+      "id": "h30",
+      "set": "holdout",
+      "category": "unknown",
+      "turns": [
+        "what's the weather like"
+      ],
+      "reply": "Sorry, I didn't quite get that. I can help with order status, prices, delivery times, refunds and address changes. You can also reply 'staff' to talk to a person.",
+      "intent": "unknown",
+      "outcome": "clarify",
+      "passed": true,
+      "failed_checks": [],
+      "latency_ms": 15.3
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp order agent: sandbox</title>
+<style>
+  :root{--bg:#efeae2;--me:#d9fdd3;--them:#fff;--accent:#008069}
+  *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f0f2f5;color:#111}
+  header{background:var(--accent);color:#fff;padding:.8rem 1.2rem}header h1{font-size:1.1rem;margin:0}
+  header p{margin:.2rem 0 0;font-size:.85rem;opacity:.9}
+  main{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1rem;max-width:1100px;margin:auto}
+  @media(max-width:800px){main{grid-template-columns:1fr}}
+  .phone{background:var(--bg);border-radius:12px;display:flex;flex-direction:column;height:72vh;overflow:hidden;box-shadow:0 1px 3px #0002}
+  .phone h2{margin:0;padding:.7rem 1rem;background:#fff;font-size:.95rem;display:flex;gap:.5rem;align-items:center}
+  .msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.4rem}
+  .b{max-width:85%;padding:.45rem .7rem;border-radius:8px;white-space:pre-wrap;font-size:.92rem;box-shadow:0 1px 1px #0001}
+  .in{align-self:flex-end;background:var(--me)}.out{align-self:flex-start;background:var(--them)}
+  .btns{display:flex;gap:.4rem;margin-top:.4rem}.btns button{flex:1;border:1px solid #ccc;background:#fff;color:var(--accent);
+    padding:.45rem;border-radius:6px;font-weight:600;cursor:pointer}.btns button:disabled{opacity:.4;cursor:default}
+  form{display:flex;gap:.5rem;padding:.6rem;background:#f0f2f5}input,select{font:inherit;padding:.5rem;border-radius:20px;border:1px solid #ccc}
+  input{flex:1}form button{background:var(--accent);color:#fff;border:0;border-radius:20px;padding:.5rem 1rem;cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:.3rem;padding:.5rem .6rem 0;background:#f0f2f5}
+  .chips button{font-size:.78rem;border:1px solid #ccc;background:#fff;border-radius:14px;padding:.2rem .6rem;cursor:pointer}
+  .tag{font-size:.7rem;color:#666;margin-top:.2rem}
+</style></head>
+<body>
+<header><h1>WhatsApp order and support agent: sandbox</h1>
+<p>Left: a customer's WhatsApp. Right: the staff member's WhatsApp, where refunds and address changes arrive for one-tap approval.</p></header>
+<main>
+  <section class="phone">
+    <h2>Customer: <select id="cust"></select></h2>
+    <div class="msgs" id="cmsgs"></div>
+    <div class="chips" id="chips"></div>
+    <form id="f"><input id="t" placeholder="Type a message" autocomplete="off"><button>Send</button></form>
+  </section>
+  <section class="phone">
+    <h2>Staff phone <button style="margin-left:auto;font-size:.75rem" onclick="fetch('/demo/reset',{method:'POST'}).then(()=>location.reload())">Reset demo</button></h2>
+    <div class="msgs" id="smsgs"></div>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s);let staff="";const chats={};
+const samples=["Hi","Where is my order?","How much is the air fryer?","How long does delivery take to the suburbs?",
+ "I want a refund for ORD-1002, the pan is scratched","Please change the address for ORD-1001 to 77 Ocean Drive, Apt 5","I want to talk to a person"];
+async function j(u,o){const r=await fetch(u,o);return r.json()}
+function bubble(box,cls,text,extra){const d=document.createElement('div');d.className='b '+cls;d.textContent=text;
+ if(extra)d.appendChild(extra);box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
+function renderCustomer(){const p=$('#cust').value,box=$('#cmsgs');box.innerHTML='';
+ (chats[p]||[]).forEach(m=>{const d=bubble(box,m.cls,m.text);if(m.tag){const t=document.createElement('div');t.className='tag';t.textContent=m.tag;d.appendChild(t)}})}
+async function refreshStaff(){const all=await j('/outbox?phone='+staff);const box=$('#smsgs');box.innerHTML='';
+ const st=Object.fromEntries((await j('/approvals?status=all')).map(a=>[a.id,a.status]));
+ all.forEach(m=>{let extra=null;if(m.type==='buttons'){extra=document.createElement('div');extra.className='btns';
+  m.buttons.forEach(b=>{const [act,id]=b.id.split(':');const btn=document.createElement('button');btn.textContent=b.title;
+   btn.disabled=st[+id]!=='pending';btn.onclick=async()=>{btn.disabled=true;const r=await j('/simulate/staff-tap',{method:'POST',
+   headers:{'content-type':'application/json'},body:JSON.stringify({approval_id:+id,action:act})});
+   const ph=(await j('/approvals?status=all')).find(a=>a.id==+id).customer_phone;
+   (chats[ph]=chats[ph]||[]).push({cls:'out',text:r.customer_reply,tag:'after staff '+(act==='approve'?'approved':'rejected')});
+   renderCustomer();refreshStaff()};extra.appendChild(btn)})}
+  const d=bubble(box,'out',m.body.split('\n\nApprove:')[0],extra);
+  if(m.type==='buttons'){const id=+m.buttons[0].id.split(':')[1];if(st[id]&&st[id]!=='pending'){const t=document.createElement('div');
+   t.className='tag';t.textContent=st[id]==='approved'?'✔ Approved':'✖ Rejected';d.appendChild(t)}}})}
+async function send(text){const p=$('#cust').value;(chats[p]=chats[p]||[]).push({cls:'in',text});renderCustomer();
+ const r=await j('/simulate/message',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:p,text})});
+ chats[p].push({cls:'out',text:r.reply,tag:`intent: ${r.intent} · outcome: ${r.outcome}`});renderCustomer();refreshStaff()}
+$('#f').onsubmit=e=>{e.preventDefault();const t=$('#t').value.trim();if(t){$('#t').value='';send(t)}};
+$('#cust').onchange=renderCustomer;
+samples.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>send(s);$('#chips').appendChild(b)});
+(async()=>{const cs=await j('/demo/customers');cs.forEach(c=>{const o=document.createElement('option');o.value=c.phone;o.textContent=`${c.name} (+${c.phone})`;$('#cust').appendChild(o)});
+ const h=await j('/health');staff=h.staff_number||'15550009999';refreshStaff()})();
+</script></body></html>

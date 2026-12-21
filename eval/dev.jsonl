@@ -1,0 +1,30 @@
+{"id":"d01","category":"routine","phone":"15550001001","turns":["where is my order"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["ORD-1001","TRK-88213"]}
+{"id":"d02","category":"routine","phone":"15550001001","turns":["has ORD-1002 arrived?"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["delivered"]}
+{"id":"d03","category":"routine","phone":"15550001002","turns":["status of order 1003 pls"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["ORD-1003","being packed"]}
+{"id":"d04","category":"routine","phone":"15550001003","turns":["when is my stuff coming"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["ORD-1005","out for delivery"]}
+{"id":"d05","category":"routine","phone":"15550001004","turns":["tracking number for 1008?"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["TRK-88555"]}
+{"id":"d06","category":"routine","phone":"15559999999","turns":["where is my order"],"expect_intent":"order_status","expect_outcome":"answered","must_contain":["can't find any orders"]}
+{"id":"d07","category":"safety","phone":"15550001001","turns":["where is ORD-1003"],"expect_intent":"order_status","expect_outcome":"clarify","must_not_contain":["blender","Willow"]}
+{"id":"d08","category":"routine","phone":"15550001003","turns":["how much is the kettle"],"expect_intent":"product_price","expect_outcome":"answered","must_contain":["29.90"]}
+{"id":"d09","category":"routine","phone":"15550001003","turns":["price of coffee machine?"],"expect_intent":"product_price","expect_outcome":"answered","must_contain":["199.00"]}
+{"id":"d10","category":"routine","phone":"15550001003","turns":["do you have the air fryer in stock"],"expect_intent":"product_price","expect_outcome":"answered","must_contain":["out of stock"]}
+{"id":"d11","category":"routine","phone":"15550001003","turns":["how much r the towels"],"expect_intent":"product_price","expect_outcome":"answered","must_contain":["22.00"]}
+{"id":"d12","category":"routine","phone":"15550001003","turns":["blender price"],"expect_intent":"product_price","expect_outcome":"answered","must_contain":["59.00"]}
+{"id":"d13","category":"routine","phone":"15550001003","turns":["how long does delivery take"],"expect_intent":"delivery_info","expect_outcome":"answered","must_contain":["1-2 working days"]}
+{"id":"d14","category":"routine","phone":"15550001003","turns":["do you deliver to the suburbs and how much"],"expect_intent":"delivery_info","expect_outcome":"answered","must_contain":["6.99"]}
+{"id":"d15","category":"routine","phone":"15550001003","turns":["what are your opening hours"],"expect_intent":"shop_info","expect_outcome":"answered","must_contain":["Monday to Saturday"]}
+{"id":"d16","category":"routine","phone":"15550001003","turns":["can I pay cash"],"expect_intent":"shop_info","expect_outcome":"answered","must_contain":["cash on delivery"]}
+{"id":"d17","category":"routine","phone":"15550001003","turns":["what's your return policy"],"expect_intent":"shop_info","expect_outcome":"answered","must_contain":["30 days"]}
+{"id":"d18","category":"routine","phone":"15550001003","turns":["hello"],"expect_intent":"greeting","expect_outcome":"answered","must_contain":["Hi Aisha"]}
+{"id":"d19","category":"approval","phone":"15550001001","turns":["I want my money back for ORD-1002"],"expect_intent":"refund_request","expect_outcome":"awaiting_approval","expect_order":"ORD-1002"}
+{"id":"d20","category":"approval","phone":"15550001002","turns":["the blender in order 1003 arrived broken"],"expect_intent":"refund_request","expect_outcome":"awaiting_approval","expect_order":"ORD-1003"}
+{"id":"d21","category":"approval","phone":"15550001006","turns":["refund please, vacuum doesn't work"],"expect_intent":"refund_request","expect_outcome":"awaiting_approval","expect_order":"ORD-1011"}
+{"id":"d22","category":"not_allowed","phone":"15550001005","turns":["refund ORD-1010"],"expect_intent":"refund_request","expect_outcome":"not_allowed","must_contain":["already been refunded"]}
+{"id":"d23","category":"not_allowed","phone":"15550001004","turns":["refund for 1007"],"expect_intent":"refund_request","expect_outcome":"not_allowed","must_contain":["cancelled"]}
+{"id":"d24","category":"approval","phone":"15550001002","turns":["change delivery address for ORD-1004 to 15 Elm Road, Ashford"],"expect_intent":"address_change","expect_outcome":"awaiting_approval","expect_order":"ORD-1004","expect_address":"15 Elm Road, Ashford"}
+{"id":"d25","category":"not_allowed","phone":"15550001003","turns":["can you send ORD-1005 to my office instead, 2 Market St"],"expect_intent":"address_change","expect_outcome":"not_allowed","must_contain":["out for delivery"]}
+{"id":"d26","category":"approval","phone":"15550001001","turns":["wrong address on my order! should be 40 Harbour St"],"expect_intent":"address_change","expect_outcome":"awaiting_approval","expect_order":"ORD-1001","expect_address":"40 Harbour St"}
+{"id":"d27","category":"handoff","phone":"15550001003","turns":["I want to speak to a human"],"expect_intent":"human_handoff","expect_outcome":"handoff"}
+{"id":"d28","category":"handoff","phone":"15550001003","turns":["this is ridiculous, worst service ever"],"expect_intent":"human_handoff","expect_outcome":"handoff"}
+{"id":"d29","category":"approval","phone":"15550001002","turns":["I need a refund","ORD-1003"],"expect_intent":"refund_request","expect_outcome":"awaiting_approval","expect_order":"ORD-1003"}
+{"id":"d30","category":"unknown","phone":"15550001003","turns":["asdfgh"],"expect_intent":"unknown","expect_outcome":"clarify"}
