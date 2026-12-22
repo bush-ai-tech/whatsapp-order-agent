@@ -1,5 +1,7 @@
 # WhatsApp order and support agent
 
+[![Tests](https://github.com/bush-ai-tech/whatsapp-order-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/bush-ai-tech/whatsapp-order-agent/actions/workflows/tests.yml)
+
 A WhatsApp assistant for a small shop. It answers the questions staff get all day (order status,
 prices, stock, delivery times, opening hours) straight from the order database. For refunds and
 address changes it **pauses and asks a staff member to approve with one tap**, and only then
@@ -13,7 +15,7 @@ changes anything.
 and "talk to a person" cases to staff, and made **0 database changes without approval**.
 Across all 60 test conversations after fixing the one held-out failure: 60/60. Details in [Evaluation](#evaluation).
 
-![Sandbox: customer asks for a refund, staff approves with one tap](docs/demo_2_approved.png)
+![Demo: a customer asks for a refund on the left, and a staff member approves it with one tap on the right](docs/demo.gif)
 
 ---
 
@@ -81,7 +83,8 @@ Design choices worth pointing out:
   customer's order by guessing `ORD-1003`); only the staff number's button taps count as decisions;
   webhook bodies are checked against Meta's `X-Hub-Signature-256`; WhatsApp retries are de-duplicated
   by message id; the web approval links are HMAC-signed, and opening one (`GET`) never approves:
-  WhatsApp link previews fetch URLs, so the page shows a button that `POST`s.
+  WhatsApp link previews fetch URLs, so the page shows a button that `POST`s. The sandbox and the open
+  approvals list are switched off in live mode.
 
 ## Run it
 
@@ -126,8 +129,9 @@ Sofia `15550001005`, Daniel `15550001006`. Staff: `15550009999`.
 1. Create an app in Meta for Developers and add the WhatsApp product. Note the **phone number ID**,
    a **permanent access token**, and the **app secret**.
 2. Set in `.env`: `WHATSAPP_MODE=live`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`,
-   `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN` (any string), `STAFF_WHATSAPP_NUMBER`
-   (digits only, e.g. `4479...`), and `PUBLIC_BASE_URL`.
+   `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN` (any string), `APPROVAL_LINK_SECRET` (a long random
+   value), `STAFF_WHATSAPP_NUMBER` (digits only, e.g. `2547...`), and `PUBLIC_BASE_URL`. The app won't
+   start in live mode without an app secret or with the default approval secret.
 3. In the app's WhatsApp configuration, set the webhook URL to `https://<your-host>/webhook` with the
    same verify token, and subscribe to the `messages` field.
 4. Point `DATABASE_URL` at your shop's database, or adapt `app/tools.py` to your schema.
@@ -193,12 +197,13 @@ against the live services here.
 ## Tests
 
 ```bash
-pytest -q     # 26 tests; needs the shop_test database
+pytest -q     # 38 tests; needs the shop_test database
 ```
 
 Covers webhook verification and signature checks, retry de-duplication, refund approve and address
 change reject flows, a customer trying to approve their own request, signed links not approving on
-`GET`, cross-customer order lookups, and a paused approval surviving a restart.
+`GET`, cross-customer order lookups, a paused approval surviving a restart, and the sandbox being closed in
+live mode.
 
 ## Project layout
 
@@ -216,3 +221,10 @@ app/
 eval/               test conversations, runner, results
 tests/              pytest suite
 ```
+
+## About
+
+Built by Eng. Bush Orina Mongare, an AI agent engineer in Nairobi. I build agents that do the work and ask a
+human before anything risky. [Portfolio](https://visionary-brioche-332e7e.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/eng-bush-mong%E2%80%99are-a66a90216/)
+
+Released under the [MIT License](LICENSE).

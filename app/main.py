@@ -6,7 +6,7 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import BackgroundTasks, FastAPI, Form, HTTPException, Query, Request
+from fastapi import BackgroundTasks, Depends, FastAPI, Form, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel
 from sqlalchemy import func, select
@@ -20,8 +20,26 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 log = logging.getLogger("app")
 
 
+def check_live_settings() -> None:
+    """Refuse to start in live mode with secrets that would let a stranger approve requests."""
+    s = get_settings()
+    if s.whatsapp_mode != "live":
+        return
+    if not s.whatsapp_app_secret:
+        raise RuntimeError("WHATSAPP_APP_SECRET must be set in live mode, or webhooks can be forged")
+    if s.approval_link_secret in {"", "change-me"}:
+        raise RuntimeError("APPROVAL_LINK_SECRET must be changed in live mode, or approval links can be forged")
+
+
+def sandbox_only() -> None:
+    """Block the sandbox endpoints in live mode: they have no login and expose customer data."""
+    if get_settings().whatsapp_mode == "live":
+        raise HTTPException(403, "not available in live mode")
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    check_live_settings()
     create_schema()
     with session_scope() as s:
         empty = s.scalar(select(func.count()).select_from(Customer)) == 0
@@ -42,7 +60,10 @@ app = FastAPI(title="WhatsApp order and support agent", lifespan=lifespan)
 @app.get("/health")
 def health() -> dict:
     s = get_settings()
-    return {"ok": True, "whatsapp_mode": s.whatsapp_mode, "nlu_mode": s.nlu_mode, "staff_number": s.staff_whatsapp_number}
+    info = {"ok": True, "whatsapp_mode": s.whatsapp_mode, "nlu_mode": s.nlu_mode}
+    if s.whatsapp_mode != "live":
+        info["staff_number"] = s.staff_whatsapp_number  # used by the sandbox page
+    return info
 
 
 # ---- WhatsApp webhook ------------------------------------------------------------------
@@ -96,7 +117,7 @@ class SimMessage(BaseModel):
     text: str
 
 
-@app.post("/simulate/message")
+@app.post("/simulate/message", dependencies=[Depends(sandbox_only)])
 def simulate_message(m: SimMessage) -> dict:
     """Send a customer message through the same path as a real webhook, synchronously."""
     payload = whatsapp.make_text_webhook(m.phone, m.text, f"sim-{uuid.uuid4().hex}")
@@ -109,7 +130,7 @@ class SimTap(BaseModel):
     action: str  # approve | reject
 
 
-@app.post("/simulate/staff-tap")
+@app.post("/simulate/staff-tap", dependencies=[Depends(sandbox_only)])
 def simulate_staff_tap(t: SimTap) -> dict:
     """Simulate the staff member tapping Approve/Reject on the WhatsApp message."""
     staff = get_settings().staff_whatsapp_number
@@ -119,16 +140,14 @@ def simulate_staff_tap(t: SimTap) -> dict:
     return results[0] or {}
 
 
-@app.get("/outbox")
+@app.get("/outbox", dependencies=[Depends(sandbox_only)])
 def get_outbox(phone: str | None = None) -> list[dict]:
     return whatsapp.outbox(phone)
 
 
-@app.post("/demo/reset")
+@app.post("/demo/reset", dependencies=[Depends(sandbox_only)])
 def demo_reset() -> dict:
     """Restore the demo data and clear the mock outbox (sandbox mode only)."""
-    if get_settings().whatsapp_mode == "live":
-        raise HTTPException(403, "not available in live mode")
     from app.seed import seed
 
     seed()
@@ -136,14 +155,14 @@ def demo_reset() -> dict:
     return {"reset": True}
 
 
-@app.get("/demo/customers")
+@app.get("/demo/customers", dependencies=[Depends(sandbox_only)])
 def demo_customers() -> list[dict]:
     with session_scope() as s:
         rows = s.execute(select(Customer.name, Customer.phone).order_by(Customer.id)).all()
         return [{"name": n, "phone": p} for n, p in rows]
 
 
-@app.get("/demo/orders")
+@app.get("/demo/orders", dependencies=[Depends(sandbox_only)])
 def demo_orders() -> list[dict]:
     with session_scope() as s:
         rows = s.execute(select(Order.ref, Order.status, Order.delivery_address, Customer.phone)
@@ -151,7 +170,7 @@ def demo_orders() -> list[dict]:
         return [{"ref": r, "status": st.value, "address": a, "phone": p} for r, st, a, p in rows]
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.get("/", response_class=HTMLResponse, dependencies=[Depends(sandbox_only)])
 def demo_page() -> str:
     return (Path(__file__).parent / "static" / "demo.html").read_text()
 
@@ -159,7 +178,7 @@ def demo_page() -> str:
 # ---- staff approvals -------------------------------------------------------------------
 
 
-@app.get("/approvals")
+@app.get("/approvals", dependencies=[Depends(sandbox_only)])
 def list_approvals(status: str = "pending") -> list[dict]:
     with session_scope() as s:
         q = select(ApprovalRequest).order_by(ApprovalRequest.id.desc())
